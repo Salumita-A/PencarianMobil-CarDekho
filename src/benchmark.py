@@ -2,8 +2,6 @@ import os
 import time
 import matplotlib.pyplot as plt
 from strategies import LinearSearch, BinarySearch, ShowroomContext
-from sorting import merge_sort
-
 
 def ukur_waktu(context, data, target, ulang=200):
     total, langkah = 0.0, 0
@@ -14,7 +12,7 @@ def ukur_waktu(context, data, target, ulang=200):
     return (total / ulang) * 1000, langkah
 
 
-def jalankan_benchmark(full_data):
+def jalankan_benchmark(full_data, sort_fn):
     ukuran_n = [100, 250, 500, 750, 1000, 1400]
     linear, binary = LinearSearch(), BinarySearch()
     ctx = ShowroomContext(linear)
@@ -27,7 +25,7 @@ def jalankan_benchmark(full_data):
 
     for n in ukuran_n:
         raw = full_data[:n]
-        urut = merge_sort(raw)
+        urut = sort_fn(raw)
 
         # Target Best, Average, Worst Case
         t_best_lin, t_best_bin = raw[0]["name"], urut[(n - 1) // 2]["name"]

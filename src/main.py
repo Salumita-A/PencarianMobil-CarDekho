@@ -25,7 +25,7 @@ def merge_sort(arr):
 
 
 def load_data():
-    df = pd.read_csv(os.path.join("data", "CAR DETAILS FROM CAR DEKHO.csv"))
+    df = pd.read_excel(os.path.join("data", "CAR DETAILS FROM CAR DEKHO.xlsx"))
     df = df[["name", "year", "selling_price", "fuel", "transmission"]].dropna(subset=["name"])
     df = df.drop_duplicates(subset=["name"]).fillna("-")
     return df.to_dict(orient="records")
