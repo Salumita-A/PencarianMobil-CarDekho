@@ -1,3 +1,10 @@
+import os
+import time
+import pandas as pd
+from strategies import LinearSearch, BinarySearch, ShowroomContext
+from benchmark import jalankan_benchmark
+
+
 def merge_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -15,13 +22,6 @@ def merge_sort(arr):
             hasil.append(kanan[j])
             j += 1
     return hasil + kiri[i:] + kanan[j:]
-
-import os
-import time
-import pandas as pd
-from strategies import LinearSearch, BinarySearch, ShowroomContext
-from sorting import merge_sort
-from benchmark import jalankan_benchmark
 
 
 def load_data():
@@ -48,7 +48,7 @@ if __name__ == "__main__":
         if pilih == "0":
             break
         elif pilih == "3":
-            jalankan_benchmark(data_mentah)
+            jalankan_benchmark(data_mentah, merge_sort)
         elif pilih in ("1", "2"):
             ctx.set_strategy(linear if pilih == "1" else binary)
             dataset = data_mentah if pilih == "1" else data_urut
